@@ -9,3 +9,5 @@
 ## Built-in operators
 
 ## SMT-LIBv2 operators via "builtin" attribute
+
+## Type conversion
