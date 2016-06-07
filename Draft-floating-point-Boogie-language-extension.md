@@ -124,8 +124,9 @@ Conversion to and from floating point values in Boogie is also done using the "b
 
 Operator | Return Type
 :------------: | :-------------:
-to_fp(float) | float
+to_fp(int) | float
 to_fp(real) | float
+to_fp(float) | float
 to_fp(bit_vec)* | float
 to_fp_unsigned(bit_vec) | float
 fp.to_ubv(float) | bit_vec
@@ -134,8 +135,8 @@ fp.to_real(float) | real
 
 *When converting from a bit vector to a floating point value using this builtin definition, the bitvector must be the same size as the resulting floating point value and, in particular, the first 'exp' bits of the bitvector become the exponent bits of the resulting floating point while the remaining bits become the significand of the resulting floating point.  To treat the given bitvector as a signed two's complement integer, a special attribute 'ai' must be given with the value "True."  For example, to convert a size 16 bitvector to a IEEE-binary16 floating point value directly, one could declare the following function:
 
-function {:builtin "to_fp" } TO_FLOAT16_BITVECTOR(bv) returns(float16);
+function {:builtin "(_ to_fp 5 11) RNE" } TO_FLOAT16_BITVECTOR(bv) returns(float16);
 
-While to convert a bitvector representing signed two's complement integer to a IEEE-binary16 floating point with rouding mode RNA, one could declare the following function:
+While to convert a bitvector representing signed two's complement integer to a IEEE-binary16 floating point with rounding mode RNA, one could declare the following function:
 
-function {:builtin "to_fp" :rm "RNA" :ai "True" } TO_FLOAT16_SINTEGER_RNA(bv) returns(float16);
+function {:builtin "(_ to_fp 5 11) RNA" :ai "True" } TO_FLOAT16_SINTEGER_RNA(bv) returns(float16);
