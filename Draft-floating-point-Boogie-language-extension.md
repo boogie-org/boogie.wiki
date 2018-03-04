@@ -136,8 +136,8 @@ fp.fma(x, y, z) | float
 fp.sqrt(x) | float
 fp.rem(x, y) | float
 fp.roundToIntegral(x) | float
-fp.min(x, y) | boolean
-fp.max(x, y) | boolean
+fp.min(x, y) | float
+fp.max(x, y) | float
 fp.isNormal(x) | boolean
 fp.isSubnormal(x) | boolean
 fp.isZero(x) | boolean
