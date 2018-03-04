@@ -159,11 +159,11 @@ fp.isPositive(x) | boolean
 
 The syntax for creating functions for these operators is identical to the syntax for creating functions for the built-in operators.
 
-Alternatively, the above operators (and the built-in operators) may have functions declared that do not accept an "rmode" variable, instead conforming to a specific rounding mode that is specified using the ":rm" attribute. For example:
+Alternatively, the above operators (and the built-in operators) may have functions declared that do not accept an "rmode" variable, instead conforming to a specific rounding mode that is specified as part of the "builtin" attribute. For example:
 
 ```
-function {:builtin "fp.sqrt" :rm "RNA"} FP_SQRT_FLOAT32_RNA(float24e8) returns(float24e8);
-function {:builtin "fp.sqrt" :rm "RTP"} FP_SQRT_FLOAT32_RTP(float24e8) returns(float24e8);
+function {:builtin "fp.sqrt RNA"} FP_SQRT_FLOAT32_RNA(float24e8) returns(float24e8);
+function {:builtin "fp.sqrt RTP"} FP_SQRT_FLOAT32_RTP(float24e8) returns(float24e8);
 .
 .
 .
@@ -193,6 +193,6 @@ fp.to_real(float) | real
 
 function {:builtin "(_ to_fp 5 11)" } TO_FLOAT16_BITVECTOR(rmode, bv16) returns(float11e5);
 
-While to convert a bitvector representing signed two's complement integer to a IEEE-binary16 floating point, one could declare the following function:
+While to convert a bitvector representing signed two's complement integer to a IEEE-binary16 floating point using the "RNA" rounding mode, one could declare the following function:
 
-function {:builtin "(_ to_fp 5 11)" :ai "True" } TO_FLOAT16_SINTEGER_RNA(rmode, bv16) returns(float11e5);
+function {:builtin "(_ to_fp 5 11) RNA" :ai "True" } TO_FLOAT16_SINTEGER_RNA(rmode, bv16) returns(float11e5);
