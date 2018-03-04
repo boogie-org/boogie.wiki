@@ -162,7 +162,7 @@ The syntax for creating functions for these operators is identical to the syntax
 Alternatively, the above operators (and the built-in operators) may have functions declared that do not accept an "rmode" variable, instead defaulting to the "RNE" rounding mode. For example:
 
 ```
-function {:builtin "fp.sqrt"} FP_SQRT_FLOAT32(float24e8, float24e8) returns(float24e8);
+function {:builtin "fp.sqrt"} FP_SQRT_FLOAT32(float24e8) returns(float24e8);
 
 .
 .
