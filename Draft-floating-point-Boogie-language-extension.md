@@ -159,18 +159,19 @@ fp.isPositive(x) | boolean
 
 The syntax for creating functions for these operators is identical to the syntax for creating functions for the built-in operators.
 
-Alternatively, the above operators (and the built-in operators) may have functions declared that do not accept an "rmode" variable, instead defaulting to the "RNE" rounding mode. For example:
+Alternatively, the above operators (and the built-in operators) may have functions declared that do not accept an "rmode" variable, instead conforming to a specific rounding mode that is specified using the ":rm" attribute. For example:
 
 ```
-function {:builtin "fp.sqrt"} FP_SQRT_FLOAT32(float24e8) returns(float24e8);
-
+function {:builtin "fp.sqrt" :rm "RNA"} FP_SQRT_FLOAT32_RNA(float24e8) returns(float24e8);
+function {:builtin "fp.sqrt" :rm "RTP"} FP_SQRT_FLOAT32_RTP(float24e8) returns(float24e8);
 .
 .
 .
 .
 
 var x : float24e8;
-x := FP_SQRT_FLOAT32(x);
+x := FP_SQRT_FLOAT32_RNA(x); //want to use RNA rounding mode
+x := FP_SQRT_FLOAT32_RTP(x); //want to use RTP rounding mode
 ```
 
 ## Type conversion
@@ -190,8 +191,8 @@ fp.to_real(float) | real
 
 *When converting from a bit vector to a floating point value using this builtin definition, the bitvector must be the same size as the resulting floating point value and, in particular, the first 'exp' bits of the bitvector become the exponent bits of the resulting floating point while the remaining bits become the significand of the resulting floating point. To treat the given bitvector as a signed two's complement integer, a special attribute 'ai' must be given with the value "True." For example, to convert a size 16 bitvector to a IEEE-binary16 floating point value directly, one could declare the following function:
 
-function {:builtin "(_ to_fp 5 11) RNE" } TO_FLOAT16_BITVECTOR(bv) returns(float11e5);
+function {:builtin "(_ to_fp 5 11)" } TO_FLOAT16_BITVECTOR(rmode, bv16) returns(float11e5);
 
-While to convert a bitvector representing signed two's complement integer to a IEEE-binary16 floating point with rounding mode RNA, one could declare the following function:
+While to convert a bitvector representing signed two's complement integer to a IEEE-binary16 floating point, one could declare the following function:
 
-function {:builtin "(_ to_fp 5 11) RNA" :ai "True" } TO_FLOAT16_SINTEGER_RNA(bv) returns(float11e5);
+function {:builtin "(_ to_fp 5 11)" :ai "True" } TO_FLOAT16_SINTEGER_RNA(rmode, bv16) returns(float11e5);
