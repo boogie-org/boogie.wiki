@@ -48,7 +48,7 @@ NaN | 0NaN[sig]e[exp]
 
 ## Built-in operators
 
-The following operators are built into Boogie with the following syntax, where x and y are floating point values with identical exponent and significand sizes. Note that each of these operators is assumed to use the round to nearest (RNE) rounding mode. For an explanation on how to use different rounding modes, see the section "SMT-LIBv2 operators via 'builtin' attribute." Note also that the data type returned by each operation is listed in the third column;  when a function returns data of type float, that return value is assumed to have the same exponent and significand bit sizes as x and y.
+The following operators are built into Boogie with the following syntax, where x and y are floating point values with identical exponent and significand sizes. Note that each of these operators is assumed to use the round to nearest (RNE) rounding mode. For an explanation on how to use different rounding modes, see the section "SMT-LIBv2 operators via 'builtin' attribute." Note also that the data type returned by each operation is listed in the third column;  when a function returns data of type float, that return value is assumed to have the same exponent and significand bit sizes as x and y. Boogie operator `==` is not overloaded to IEEE 754-2008 equality which is captured via a built-in function.
 
 Operator | Boogie Equivalent | Return Type
 :------------: | :-------------: | :-------------:
@@ -61,7 +61,6 @@ fp.leq(x, y) | x \<= y | boolean
 fp.lt(x, y) | x \< y | boolean
 fp.geq(x, y) | x \>= y | boolean
 fp.gt(x, y) | x \> y | boolean
-fp.eq(x, y)| x == y | boolean
 
 ## Rounding mode
 
