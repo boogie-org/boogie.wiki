@@ -43,8 +43,8 @@ Value | Declaration
 NaN | 0NaN[sig]e[exp]
 +oo | 0+oo[sig]e[exp]
 -oo | 0-oo[sig]e[exp]
-+zero | 0e0f[sig]e[exp]
--zero | -0e0f[sig]e[exp]
++zero | 0+zero[sig]e[exp]
+-zero | 0-zero[sig]e[exp]
 
 ## Built-in operators
 
