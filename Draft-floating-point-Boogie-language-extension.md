@@ -41,8 +41,8 @@ Special constants with 'exp' exponent bits and 'sig' significand bits can of cou
 Value | Declaration
 :------------: | :-------------:
 NaN | 0NaN[sig]e[exp]
-+oo | 0+oo[sig]e[exp]
--oo | 0-oo[sig]e[exp]
++infinity | 0+oo[sig]e[exp]
+-infinity | 0-oo[sig]e[exp]
 +zero | 0+zero[sig]e[exp]
 -zero | 0-zero[sig]e[exp]
 
