@@ -179,7 +179,6 @@ Conversion to and from floating point values in Boogie is also done using the "b
 
 Operator | Return Type
 :------------: | :-------------:
-to_fp(int) | float
 to_fp(real) | float
 to_fp(float) | float
 to_fp(bit_vec)* | float
