@@ -1,10 +1,10 @@
-# DRAFT: Floating point type support in the Boogie IVL
+# Floating-point support in Boogie
 
 ## Summary
 
-This wiki details the proposed syntax for the floating-point extension for Boogie. The float type proposed is the IEEE-754 floating point, a standard which can be found [here](http://ieeexplore.ieee.org/xpl/articleDetails.jsp?arnumber=4610935&filter=AND(p_Publication_Number:4610933)).
+This wiki details the syntax of floating points in Boogie. The float type used is the IEEE-754 floating point, a standard which can be found [here](http://ieeexplore.ieee.org/xpl/articleDetails.jsp?arnumber=4610935&filter=AND(p_Publication_Number:4610933)).
 
-The proposed floating point syntax is based on the SMT-LIB standard, a summary of which can be found [here](http://smtlib.cs.uiowa.edu/theories-FloatingPoint.shtml).
+The floating-point syntax is based on the SMT-LIB standard, a summary of which can be found [here](http://smtlib.cs.uiowa.edu/theories-FloatingPoint.shtml).
 
 The original proposal and discussion history for this extension can be found [here](https://github.com/boogie-org/boogie/issues/29). The syntax for floating-point constants was later updated in [this pull request](https://github.com/boogie-org/boogie/pull/107).
 
