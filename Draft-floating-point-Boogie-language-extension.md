@@ -36,7 +36,7 @@ sigSize = `digit {digit}`
 
 expSize = `digit {digit}`
 
-A floating-point number written using the above syntax is equivalent to the value (-)(sig * 16^exp). As long as the the equivalent value fits in a floating-point variable with 'sigSize' significand bits and 'expSize' exponent bits, there are no restrictions on the values of 'sig' and 'exp'. This allows the same number to be written in multiple ways. For example, the number 10 may be written as `0xA0.0e-1f24e8`, `0xA.0e0f24e8`, `0x0.Ae1f24e8`, `0x0.0Ae2f24e8`, etc.
+A floating-point number written using the above syntax is equivalent to the value (-)(sig * 16^exp). As long as the equivalent value fits in a floating-point variable with 'sigSize' significand bits and 'expSize' exponent bits, there are no restrictions on the values of 'sig' and 'exp'. This allows the same number to be written in multiple ways. For example, the number 10 may be written as `0xA0.0e-1f24e8`, `0xA.0e0f24e8`, `0x0.Ae1f24e8`, `0x0.0Ae2f24e8`, etc.
 
 The significand must have trailing zeros such that the last nibble is fully included. For example, in order to represent a floating-point value that has a 24-bit significand with the bit pattern `1_0000_0000_0000_0000_0000_001` (including the hidden bit at the beginning) and an exponent of 0, it may be written as `0x1.000002e0f24e8`, but not `0x1.000001e0f24e8`.
 
