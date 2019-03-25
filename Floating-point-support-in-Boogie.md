@@ -1,5 +1,3 @@
-# Floating-point support in Boogie
-
 ## Summary
 
 This wiki details the syntax of floating points in Boogie. The float type used is the IEEE-754 floating point, a standard which can be found [here](http://ieeexplore.ieee.org/xpl/articleDetails.jsp?arnumber=4610935&filter=AND(p_Publication_Number:4610933)).
